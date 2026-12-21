@@ -196,6 +196,45 @@
     .buy:active { transform: scale(.985); filter: brightness(.97); }
     .buy svg { width: 15px; height: 15px; }
 
+    /* 구매처 2곳 나란히 (쿠팡 + 네이버) */
+    .card.dual { flex-wrap: wrap; }
+    .offers {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .offers li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; line-height: 1.45; }
+    .offers .shop {
+      font-size: 10.5px; font-weight: 800; letter-spacing: .1px;
+      border-radius: 6px; padding: 1px 6px;
+    }
+    .offers .shop.cp { color: #D96A20; background: #FFE9D2; }
+    .offers .shop.nv { color: #018A3E; background: #DFF7E8; }
+    .offers .price { font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.2px; }
+    .buy-row {
+      flex: 1 1 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 11px;
+    }
+    .buy-row .buy {
+      margin-top: 0;
+      padding: 10px 6px;
+      gap: 4px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .buy-row .buy svg { width: 13px; height: 13px; flex: 0 0 auto; }
+    .buy.naver {
+      background: linear-gradient(180deg, #06CE63 0%, #03C75A 100%);
+      box-shadow: 0 4px 12px rgba(3, 199, 90, .28);
+    }
+
     /* 푸터 */
     footer {
       margin-top: 26px;
@@ -213,9 +252,9 @@
   </style>
 </head>
 <body>
-  <!-- 쿠팡 파트너스 대가성 문구 (맨 위 고정) -->
+  <!-- 제휴 대가성 문구 (맨 위 고정) -->
   <div class="disclosure" role="note">
-    이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    이 페이지의 상품 링크는 쿠팡 파트너스 및 네이버 쇼핑 커넥트 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
   </div>
 
   <main class="page">
@@ -271,7 +310,7 @@
       </div>
 
       <div class="picks">
-        <article class="card">
+        <article class="card dual">
           <div class="thumb">
             <img src="assets/royal_canin.jpg" width="92" height="92" loading="lazy"
               alt="로얄캐닌 라이트 웨이트 케어 고양이 사료 8kg 제품 이미지" />
@@ -280,9 +319,18 @@
             <span class="tag">사료</span>
             <h3>로얄캐닌 라이트 웨이트 케어 8kg</h3>
             <p class="desc">보리·단이가 실제로 먹는 체중 관리 사료 · 다이어트(체중감소)</p>
-            <p class="meta"><span class="price">114,750원</span><span>무료배송</span><span>·</span><span>상품평 5,063</span></p>
+            <ul class="offers" aria-label="구매처별 가격">
+              <li><span class="shop cp">쿠팡</span><span class="price">114,750원</span><span>무료배송 · 상품평 5,063</span></li>
+              <li><span class="shop nv">네이버</span><span class="price">119,400원</span><span>사은품 파우치 2개 · 네이버 적립</span></li>
+            </ul>
+          </div>
+          <div class="buy-row">
             <a class="buy" href="https://link.coupang.com/a/jFcxlnLucS" target="_blank" rel="sponsored nofollow noopener noreferrer">
-              쿠팡에서 보기
+              쿠팡 114,750원
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="buy naver" href="https://naver.me/5ajYraqr" target="_blank" rel="sponsored nofollow noopener noreferrer">
+              네이버 119,400원
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
@@ -359,7 +407,7 @@
     </section>
 
     <footer>
-      <p>가격 · 배송 · 재고 정보는 쿠팡에서 확인해 주세요. (2026. 12. 21. 기준)</p>
+      <p>가격 · 배송 · 재고 정보는 쿠팡 · 네이버에서 확인해 주세요. (2026. 12. 21. 기준)</p>
       <p>© 2026 보리 · 단이<span class="dot">·</span>@ko.taehyun</p>
     </footer>
   </main>
